@@ -1,4 +1,4 @@
-package com.hatsukaze.amuletofreturning.compat;
+package com.hatsukaze.amuletofreturning.compat.waystones;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -8,21 +8,21 @@ import net.minecraft.world.level.block.Block;
 import net.neoforged.fml.ModList;
 
 /**
- * Waystones modとのソフト依存を隔離するクラス。
- * Waystones が入っていなければ全て false / no-op で返す。
+ * Waystones modの依存を隔離するクラス
+ * 入っていなければ全て false / no-op
  */
 public final class WaystonesCompat {
 
     private static final String WAYSTONES_MODID = "waystones";
 
-    /** Waystones modがロードされているか */
+    /** ロードされているか */
     public static boolean isLoaded() {
         return ModList.get().isLoaded(WAYSTONES_MODID);
     }
 
     /**
-     * 指定座標のブロックがWaystoneか判定する。
-     * BuiltInRegistries から直接レジストリ名を引く。
+     * 指定座標のブロックがWaystoneか判定
+     * BuiltInRegistries から直接レジストリ名を引く
      */
     public static boolean isWaystoneBlock(Level level, BlockPos pos) {
         if (!isLoaded()) return false;

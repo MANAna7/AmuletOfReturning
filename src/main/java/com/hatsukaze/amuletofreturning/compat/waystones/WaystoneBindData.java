@@ -1,4 +1,4 @@
-package com.hatsukaze.amuletofreturning.compat;
+package com.hatsukaze.amuletofreturning.compat.waystones;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;

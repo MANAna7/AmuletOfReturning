@@ -1,8 +1,12 @@
 package com.hatsukaze.amuletofreturning.event;
 
 import com.hatsukaze.amuletofreturning.AmuletOfReturningMain;
-import com.hatsukaze.amuletofreturning.compat.WaystonesCompat;
-import com.hatsukaze.amuletofreturning.compat.WaystoneBindData;
+import com.hatsukaze.amuletofreturning.compat.curios.CuriosHelper;
+import com.hatsukaze.amuletofreturning.compat.waystones.WaystonesCompat;
+import com.hatsukaze.amuletofreturning.compat.waystones.WaystoneBindData;
+// new add import
+import com.hatsukaze.amuletofreturning.compat.curios.CuriosCompat;
+
 import com.hatsukaze.amuletofreturning.item.AmuletOfReturning;
 import com.hatsukaze.amuletofreturning.network.AmuletOfReturningActivatedPayload;
 import com.hatsukaze.amuletofreturning.register.ModDataComponentRegister;
@@ -23,8 +27,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
-import top.theillusivec4.curios.api.CuriosApi;
-import top.theillusivec4.curios.api.SlotResult;
+//import top.theillusivec4.curios.api.CuriosApi;
+//import top.theillusivec4.curios.api.SlotResult;
 
 import java.util.Set;
 
@@ -99,7 +103,7 @@ public class UseAmuletOfReturning {
         // どちらの場合も消費とエフェクト
         pendant.shrink(1);
         player.removeAllEffects();
-        player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 400, 1));
+//        player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 400, 1));
         player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 3));
 
         // 経験値ペナルティ（75%ロスト）
@@ -117,12 +121,41 @@ public class UseAmuletOfReturning {
     }
 
     private static ItemStack findPendant(ServerPlayer player) {
-        return CuriosApi.getCuriosInventory(player)
-                .map(inv -> inv.findFirstCurio(
-                        item -> item.getItem() instanceof AmuletOfReturning))
-                .flatMap(r -> r)
-                .map(SlotResult::stack)
-                .orElse(ItemStack.EMPTY);
+
+
+        /*
+        * Curiosをoptionalにするためのifフローを構築
+        * 1. Curiosスロットがあるかどうか
+        * 2. メインハンド
+        * 3. オフハンド
+         */
+
+        // 1.Curios
+        if(CuriosCompat.isLoaded()){
+            ItemStack curio = CuriosHelper.findAmulet(player);
+            if(!curio.isEmpty()) return curio;
+            System.out.println("Found Curios");
+        }
+
+        // 2. mainHand
+        ItemStack main =  player.getMainHandItem();
+        if(main.getItem() instanceof AmuletOfReturning) return main;
+        System.out.println("Not found Curios - in mainHandItem");
+
+        // 3. offHand
+        ItemStack off = player.getOffhandItem();
+        if(off.getItem() instanceof AmuletOfReturning) return off;
+        System.out.println("Not found Curios - offhandItem");
+
+        return ItemStack.EMPTY;
+
+//        CuriosCompat.javaに移行したよ
+//        return CuriosApi.getCuriosInventory(player)
+//                .map(inv -> inv.findFirstCurio(
+//                        item -> item.getItem() instanceof AmuletOfReturning))
+//                .flatMap(r -> r)
+//                .map(SlotResult::stack)
+//                .orElse(ItemStack.EMPTY);
     }
 
     private static void PlayEffect(ServerPlayer player) {

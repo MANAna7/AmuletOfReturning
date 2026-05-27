@@ -2,8 +2,8 @@ package com.hatsukaze.amuletofreturning.event;
 
 import com.hatsukaze.amuletofreturning.AmuletOfReturningMain;
 import com.hatsukaze.amuletofreturning.item.AmuletOfReturning;
-import com.hatsukaze.amuletofreturning.compat.WaystonesCompat;
-import com.hatsukaze.amuletofreturning.compat.WaystoneBindData;
+import com.hatsukaze.amuletofreturning.compat.waystones.WaystonesCompat;
+import com.hatsukaze.amuletofreturning.compat.waystones.WaystoneBindData;
 import com.hatsukaze.amuletofreturning.register.ModDataComponentRegister;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;

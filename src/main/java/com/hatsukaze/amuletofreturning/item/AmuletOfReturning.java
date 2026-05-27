@@ -1,7 +1,7 @@
 package com.hatsukaze.amuletofreturning.item;
 
-import com.hatsukaze.amuletofreturning.compat.WaystoneBindData;
-import com.hatsukaze.amuletofreturning.compat.WaystonesCompat;
+import com.hatsukaze.amuletofreturning.compat.waystones.WaystoneBindData;
+import com.hatsukaze.amuletofreturning.compat.waystones.WaystonesCompat;
 import com.hatsukaze.amuletofreturning.register.ModDataComponentRegister;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -9,11 +9,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
 import java.util.List;
 
-public class AmuletOfReturning extends Item implements ICurioItem {
+public class AmuletOfReturning extends Item {
 
     public AmuletOfReturning() {
         super(new Item.Properties().stacksTo(1));

@@ -1,6 +1,6 @@
 package com.hatsukaze.amuletofreturning.register;
 
-import com.hatsukaze.amuletofreturning.AmuletOfReturningMain;import com.hatsukaze.amuletofreturning.compat.WaystoneBindData;
+import com.hatsukaze.amuletofreturning.AmuletOfReturningMain;import com.hatsukaze.amuletofreturning.compat.waystones.WaystoneBindData;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.neoforged.neoforge.registries.DeferredRegister;

@@ -90,7 +90,7 @@ Add AmuletOfReturning. This Amulet is : Consume an amulet to prevent death. With
 
 [[dependencies.${mod_id}]]
     modId="curios"
-    type="required"
+    type="optional"
     versionRange="[9.0,)"
     ordering="AFTER"
     side="BOTH"
