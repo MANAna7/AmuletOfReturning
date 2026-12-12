@@ -1,7 +1,7 @@
 package com.hatsukaze.amuletofreturning.effect;
 
 import com.hatsukaze.amuletofreturning.AmuletOfReturningMain;
-import com.hatsukaze.amuletofreturning.register.ModAccessoriesRegister;
+import com.hatsukaze.amuletofreturning.register.ModItemsRegister;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -101,7 +101,7 @@ public class AmuletOverlayRenderer {
 
 
         mc.getItemRenderer().renderStatic(
-                new ItemStack(ModAccessoriesRegister.AMULET_OF_RETURN.get()),
+                new ItemStack(ModItemsRegister.AMULET_OF_RETURNING.get()),
                 ItemDisplayContext.GUI,
                 15728880,
                 NO_OVERLAY,

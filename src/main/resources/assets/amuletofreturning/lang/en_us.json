@@ -1,6 +1,10 @@
 {
   "item.amuletofreturning.amulet_of_returning": "Amulet Of Returning",
 
+  "item.amuletofreturning.amulet_of_resilience": "Amulet of Resilience",
+  "item.amuletofreturning.spent_amulet_of_resilience": "Spent Amulet of Resilience",
+
+  "message.amuletofreturning.amulet_of_resilience_activated": "Amulet of Resilience activated",
   "message.amuletofreturning.amulet_bound": "Waystone linked",
   "message.amuletofreturning.amulet_unbound": "Waystone Unlinked",
 

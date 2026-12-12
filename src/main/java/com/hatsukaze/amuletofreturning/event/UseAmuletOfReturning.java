@@ -4,12 +4,11 @@ import com.hatsukaze.amuletofreturning.AmuletOfReturningMain;
 import com.hatsukaze.amuletofreturning.compat.curios.CuriosHelper;
 import com.hatsukaze.amuletofreturning.compat.waystones.WaystonesCompat;
 import com.hatsukaze.amuletofreturning.compat.waystones.WaystoneBindData;
-// new add import
 import com.hatsukaze.amuletofreturning.compat.curios.CuriosCompat;
 
-import com.hatsukaze.amuletofreturning.item.AmuletOfReturning;
 import com.hatsukaze.amuletofreturning.network.AmuletOfReturningActivatedPayload;
 import com.hatsukaze.amuletofreturning.register.ModDataComponentRegister;
+import com.hatsukaze.amuletofreturning.utils.FindItemHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -120,42 +119,21 @@ public class UseAmuletOfReturning {
         PacketDistributor.sendToPlayer(player, new AmuletOfReturningActivatedPayload());
     }
 
+    /**
+     * Curiosをoptionalにするためのifフローを構築 <br>
+     * 1. Curiosスロットがあるかどうか return curio <br>
+     * 2. メインハンド return main<br>
+     * 3. オフハンド return off<br>
+     */
     private static ItemStack findPendant(ServerPlayer player) {
-
-
-        /*
-        * Curiosをoptionalにするためのifフローを構築
-        * 1. Curiosスロットがあるかどうか
-        * 2. メインハンド
-        * 3. オフハンド
-         */
-
         // 1.Curios
         if(CuriosCompat.isLoaded()){
             ItemStack curio = CuriosHelper.findAmulet(player);
             if(!curio.isEmpty()) return curio;
-            System.out.println("Found Curios");
         }
 
-        // 2. mainHand
-        ItemStack main =  player.getMainHandItem();
-        if(main.getItem() instanceof AmuletOfReturning) return main;
-        System.out.println("Not found Curios - in mainHandItem");
-
-        // 3. offHand
-        ItemStack off = player.getOffhandItem();
-        if(off.getItem() instanceof AmuletOfReturning) return off;
-        System.out.println("Not found Curios - offhandItem");
-
-        return ItemStack.EMPTY;
-
-//        CuriosCompat.javaに移行したよ
-//        return CuriosApi.getCuriosInventory(player)
-//                .map(inv -> inv.findFirstCurio(
-//                        item -> item.getItem() instanceof AmuletOfReturning))
-//                .flatMap(r -> r)
-//                .map(SlotResult::stack)
-//                .orElse(ItemStack.EMPTY);
+        // 2. 3. In method
+        return FindItemHelper.findAmuletOfReturning(player);
     }
 
     private static void PlayEffect(ServerPlayer player) {

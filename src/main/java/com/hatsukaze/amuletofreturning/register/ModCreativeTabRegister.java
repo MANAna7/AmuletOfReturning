@@ -17,9 +17,12 @@ public class ModCreativeTabRegister {
             () -> CreativeModeTab.builder()
 //                    .title(Component.translatable("itemGroup." + AmuletOfReturningMain.MODID + ".amuletofreturning_tab"))
                     .title(Component.translatable("amuletOfReturning"))
-                    .icon(() -> new ItemStack(ModAccessoriesRegister.AMULET_OF_RETURN.get()))
+                    .icon(() -> new ItemStack(ModItemsRegister.AMULET_OF_RETURNING.get()))
                     .displayItems((params, output) -> {
-                        output.accept(ModAccessoriesRegister.AMULET_OF_RETURN.get());
+
+                        output.accept(ModItemsRegister.AMULET_OF_RETURNING.get());
+                        output.accept(ModItemsRegister.AMULET_OF_RESILIENCE.get());
+                        output.accept(ModItemsRegister.SPENT_AMULET_OF_RESILIENCE.get());
                         // アクセサリー増えたらここに足すだけ
                     })
                     .build());

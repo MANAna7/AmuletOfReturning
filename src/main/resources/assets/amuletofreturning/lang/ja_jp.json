@@ -1,6 +1,10 @@
 {
   "item.amuletofreturning.amulet_of_returning": "帰還のお守り",
 
+  "item.amuletofreturning.amulet_of_resilience": "不屈のお守り",
+  "item.amuletofreturning.spent_amulet_of_resilience": "使用済みの不屈のお守り",
+
+  "message.amuletofreturning.amulet_of_resilience_activated": "不屈のお守りが起動した",
   "message.amuletofreturning.amulet_bound": "ウェイストーンにリンクされました",
   "message.amuletofreturning.amulet_unbound": "ウェイストーンのリンクを解除しました",
 

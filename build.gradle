@@ -144,8 +144,8 @@ dependencies {
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
 
     // Curios API（コンパイル時はAPIのみ、実行時はフル）
-    compileOnly "top.theillusivec4.curios:curios-neoforge:9.5.1+1.21.1:api"
-    runtimeOnly "top.theillusivec4.curios:curios-neoforge:9.5.1+1.21.1"
+    compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
+//    runtimeOnly "top.theillusivec4.curios:curios-neoforge:9.5.1+1.21.1"
     // Balm
     compileOnly("net.blay09.mods:balm-neoforge:${balm_version}")
     localRuntime("net.blay09.mods:balm-neoforge:${balm_version}")

@@ -1,14 +1,12 @@
 package com.hatsukaze.amuletofreturning.datagen;
 
-import com.hatsukaze.amuletofreturning.AmuletOfReturningMain;
-import com.hatsukaze.amuletofreturning.register.ModAccessoriesRegister;
+import com.hatsukaze.amuletofreturning.register.ModItemsRegister;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.conditions.IConditionBuilder;
@@ -36,7 +34,7 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
      * A = Items.AMETHYST_SHARD（直指定）
      */
     private void amuletOfReturning(RecipeOutput recipeOutput) {
-        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModAccessoriesRegister.AMULET_OF_RETURN.get())
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItemsRegister.AMULET_OF_RETURNING.get())
                 .pattern(" S ")
                 .pattern("S S")
                 .pattern("AOA")
